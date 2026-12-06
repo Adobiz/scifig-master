@@ -1,0 +1,26 @@
+# Python & virtual environments
+.venv/
+venv/
+.cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# User-registered local presets & custom themes (kept local by default)
+skills/scifig-master/presets/local/*.json
+skills/scifig-master/presets/local_themes/*
+!skills/scifig-master/presets/local/.gitkeep
+!skills/scifig-master/presets/local_themes/.gitkeep
+
+# Generated build artifacts inside examples
+examples/*/exports/
+examples/*/panels/

@@ -1,0 +1,15 @@
+{
+  "name": "scifig-master",
+  "description": "Publication-grade scientific figure framework: 4-stage AI Skill state machine + deterministic Python/SVG toolchain + reusable Aesthetic Theme Packs for Nature, IEEE, ACL, and academic manuscripts.",
+  "owner": {
+    "name": "Adobiz"
+  },
+  "plugins": [
+    {
+      "name": "scifig-master",
+      "description": "Create, compose, align, theme-lock, and lint publication-ready scientific figures with exact physical mm canvases, 2-pass axes_bbox alignment, STIX math, and CVD-safe Theme Packs.",
+      "source": "./skills/scifig-master",
+      "category": "science"
+    }
+  ]
+}

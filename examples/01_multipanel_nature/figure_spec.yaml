@@ -1,0 +1,47 @@
+# Template 1: Nature Double-Column 4-Panel Multi-Figure with 2-Pass axes_bbox Alignment
+title: "Nature Multi-Panel Dose-Response & Kinetics"
+journal: "nature"
+palette: "okabe_ito"
+output_name: "fig1_multipanel_nature"
+
+canvas:
+  width: "double"          # 183.0 mm exact Nature double column
+
+layout:
+  rows: 2
+  cols: 2
+  col_ratios: [1.0, 1.0]
+  row_heights_mm: [54.0, 54.0]
+  col_gap_mm: 5.0
+  row_gap_mm: 5.0
+  align_axes: true         # Synchronizes left/right & top/bottom spines to 0.00 pt
+
+shared_legend:
+  enabled: true
+  position: "top"
+  height_mm: 6.0
+  gap_mm: 2.0
+
+panels:
+  - id: A
+    type: data
+    row: 0
+    col: 0
+    script: "scripts/panel_A.py"
+  - id: B
+    type: data
+    row: 0
+    col: 1
+    script: "scripts/panel_B.py"
+  - id: C
+    type: data
+    row: 1
+    col: 0
+    script: "scripts/panel_C.py"
+  - id: D
+    type: data
+    row: 1
+    col: 1
+    script: "scripts/panel_D.py"
+
+annotations: []

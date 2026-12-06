@@ -1,0 +1,115 @@
+{
+  "name": "nature_minimal",
+  "display_name": "Nature Minimal Editorial (Clean White & Okabe-Ito)",
+  "version": "1.0.0",
+  "base_journal": "nature",
+  "base_palette": "okabe_ito",
+  "tags": ["nature", "minimal", "editorial", "sans-serif", "cvd-safe"],
+  "provenance": {
+    "distilled_from": "Nature / Nature Methods editorial artwork guidelines (89/120/183 mm, pure white ground)"
+  },
+  "surfaces": {
+    "background": "#FFFFFF",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#E2E8F0",
+    "header_bg": "#FFFFFF",
+    "header_ink": "#111827",
+    "inset_bg": "#FFFFFF",
+    "inset_border": "#CBD5E1",
+    "inset_header": "#F8FAFC",
+    "footer_bg": "#F8FAFC",
+    "footer_border": "#E2E8F0",
+    "axis": "#111827",
+    "grid": "#EEF2F6",
+    "guide": "#E5E7EB",
+    "left_zone": "#F0F9FF",
+    "right_zone": "#FFF7ED"
+  },
+  "ink": {
+    "primary": "#111827",
+    "muted": "#4B5563",
+    "subtle": "#6B7280"
+  },
+  "semantic": {
+    "hero": "#0072B2",
+    "hero_ink": "#004E7A",
+    "secondary": "#D55E00",
+    "secondary_ink": "#9A4200",
+    "accent": "#009E73",
+    "positive": "#009E73",
+    "positive_bg": "#ECFDF5",
+    "positive_ink": "#065F46",
+    "negative": "#D55E00",
+    "negative_bg": "#FFF7ED",
+    "negative_ink": "#9A3412",
+    "warning": "#E69F00",
+    "warning_bg": "#FFFBEB",
+    "warning_ink": "#92400E",
+    "neutral": "#64748B",
+    "neutral_bg": "#F8FAFC",
+    "neutral_ink": "#334155"
+  },
+  "stages": {
+    "stage_a": {
+      "bg": "#F8FBFF",
+      "hdr": "#E8F2FC",
+      "border": "#0072B2",
+      "ink": "#004E7A",
+      "tint": "#EDF5FC"
+    },
+    "stage_b": {
+      "bg": "#FFFDF7",
+      "hdr": "#FEF3C7",
+      "border": "#D97706",
+      "ink": "#92400E",
+      "tint": "#FEF9E7"
+    },
+    "stage_c": {
+      "bg": "#F7FCFA",
+      "hdr": "#DCFCE7",
+      "border": "#009E73",
+      "ink": "#065F46",
+      "tint": "#ECFDF5"
+    }
+  },
+  "series": [
+    "#0072B2",
+    "#D55E00",
+    "#009E73",
+    "#CC79A7",
+    "#E69F00",
+    "#56B4E9",
+    "#4B5563"
+  ],
+  "modalities": {
+    "text": { "main": "#0072B2", "tint": "#EBF5FB" },
+    "audio": { "main": "#009E73", "tint": "#E8F8F3" },
+    "vision": { "main": "#D55E00", "tint": "#FEF2E8" }
+  },
+  "chrome": {
+    "show_header_bar": false,
+    "panel_rx_pt": 2.0,
+    "panel_stroke_pt": 0.55,
+    "header_h_pt": 17.0,
+    "pill_h_pt": 11.5,
+    "pill_rx_pt": 2.5,
+    "footer_h_pt": 16.5,
+    "panel_gap_pt": 9.0,
+    "font_sans": "Helvetica, Arial, sans-serif",
+    "font_sizes_pt": {
+      "panel_title": 7.5,
+      "axis_label": 6.5,
+      "tick": 6.0,
+      "body": 6.2,
+      "pill": 6.0,
+      "footer": 6.0
+    }
+  },
+  "anti_patterns": {
+    "no_top_right_heavy_box": true,
+    "min_font_pt": 5.5,
+    "unitless_svg_fontsize": true,
+    "no_unicode_arrows_in_helvetica": true,
+    "no_multispan_centered_math": true
+  }
+}

@@ -1,0 +1,37 @@
+# Template 3: IEEE Double-Column Time-Series with 95% Confidence Bands + Steady-State Comparison
+title: "IEEE Convergence Kinetics & Final Accuracy Comparison"
+journal: "ieee"
+palette: "okabe_ito"
+output_name: "fig3_timeseries_ci_ieee"
+
+canvas:
+  width: "double"          # 181.9 mm exact IEEE double column
+
+layout:
+  rows: 1
+  cols: 2
+  col_ratios: [1.55, 1.0]
+  row_heights_mm: [64.0]
+  col_gap_mm: 6.0
+  row_gap_mm: 5.0
+  align_axes: true         # Synchronizes top & bottom X-axis baselines across the row
+
+shared_legend:
+  enabled: true
+  position: "top"
+  height_mm: 7.0
+  gap_mm: 2.0
+
+panels:
+  - id: A
+    type: data
+    row: 0
+    col: 0
+    script: "scripts/panel_A.py"
+  - id: B
+    type: data
+    row: 0
+    col: 1
+    script: "scripts/panel_B.py"
+
+annotations: []

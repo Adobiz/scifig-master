@@ -1,0 +1,115 @@
+{
+  "name": "academic_pastel_clean",
+  "display_name": "Academic Pastel Clean (ACL / IEEE TPAMI / Nature ML)",
+  "version": "1.0.0",
+  "base_journal": "ieee",
+  "base_palette": "okabe_ito",
+  "tags": ["ieee", "acl", "pastel", "architecture", "diagnostics", "cvd-safe"],
+  "provenance": {
+    "distilled_from": "ACL / IEEE TPAMI / Nature ML publication-grade architecture, Pareto, alluvial, risk-coverage, and raincloud figures"
+  },
+  "surfaces": {
+    "background": "#FFFFFF",
+    "panel_bg": "#FAFBFD",
+    "panel_border": "#CBD5E1",
+    "header_bg": "#EDF2F7",
+    "header_ink": "#1E3A5F",
+    "inset_bg": "#FFFFFF",
+    "inset_border": "#94A3B8",
+    "inset_header": "#F1F5F9",
+    "footer_bg": "#F4F6F9",
+    "footer_border": "#D5DCE5",
+    "axis": "#334155",
+    "grid": "#E5EBF2",
+    "guide": "#DCE3EC",
+    "left_zone": "#EEF8F8",
+    "right_zone": "#FDF4EE"
+  },
+  "ink": {
+    "primary": "#1B263B",
+    "muted": "#526075",
+    "subtle": "#7B879B"
+  },
+  "semantic": {
+    "hero": "#007C91",
+    "hero_ink": "#005B6B",
+    "secondary": "#C85A17",
+    "secondary_ink": "#9A420E",
+    "accent": "#4E5BB5",
+    "positive": "#2D7D52",
+    "positive_bg": "#E7F5ED",
+    "positive_ink": "#1A5636",
+    "negative": "#BE493E",
+    "negative_bg": "#FCECEB",
+    "negative_ink": "#8E281F",
+    "warning": "#C87D20",
+    "warning_bg": "#FFF8EA",
+    "warning_ink": "#7A450D",
+    "neutral": "#5C7390",
+    "neutral_bg": "#F1F5F9",
+    "neutral_ink": "#3B4F66"
+  },
+  "stages": {
+    "stage_a": {
+      "bg": "#F4F8FD",
+      "hdr": "#DCEAF9",
+      "border": "#4A7DB8",
+      "ink": "#1D4473",
+      "tint": "#EAF2FC"
+    },
+    "stage_b": {
+      "bg": "#FFF9F1",
+      "hdr": "#FDE6C4",
+      "border": "#C87D20",
+      "ink": "#7A450D",
+      "tint": "#FEF1DC"
+    },
+    "stage_c": {
+      "bg": "#F9F6FC",
+      "hdr": "#E4D9F2",
+      "border": "#6F5596",
+      "ink": "#442E66",
+      "tint": "#EFE9F8"
+    }
+  },
+  "series": [
+    "#007C91",
+    "#C85A17",
+    "#4E5BB5",
+    "#2D7D52",
+    "#D48B14",
+    "#A64D79",
+    "#475569"
+  ],
+  "modalities": {
+    "text": { "main": "#2664A3", "tint": "#EBF3FB" },
+    "audio": { "main": "#1C8070", "tint": "#E7F6F3" },
+    "vision": { "main": "#B8641A", "tint": "#FDF3E8" }
+  },
+  "chrome": {
+    "show_header_bar": true,
+    "panel_rx_pt": 4.8,
+    "panel_stroke_pt": 0.9,
+    "header_h_pt": 19.0,
+    "pill_h_pt": 12.2,
+    "pill_rx_pt": 6.1,
+    "footer_h_pt": 17.5,
+    "panel_gap_pt": 8.0,
+    "font_sans": "Helvetica, Arial, sans-serif",
+    "font_sizes_pt": {
+      "panel_title": 7.1,
+      "axis_label": 6.4,
+      "tick": 6.0,
+      "body": 6.2,
+      "pill": 6.0,
+      "footer": 6.0
+    }
+  },
+  "anti_patterns": {
+    "no_top_right_heavy_box": true,
+    "min_font_pt": 6.0,
+    "unitless_svg_fontsize": true,
+    "no_unicode_arrows_in_helvetica": true,
+    "no_multispan_centered_math": true
+  }
+}

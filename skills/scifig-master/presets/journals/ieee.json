@@ -1,0 +1,82 @@
+{
+  "name": "ieee",
+  "display_name": "IEEE Transactions / Conferences (Two-Column)",
+  "description": "IEEE publication specification: 88.9mm single / 181.9mm double column, crisp 8pt labels, subtle gridlines, parenthesized (a)/(b) subfigure labels.",
+  "dimensions_mm": {
+    "single": 88.9,
+    "one_half": 135.0,
+    "double": 181.9,
+    "max_height": 235.0,
+    "tolerance_mm": 0.8
+  },
+  "typography": {
+    "font_family": "serif",
+    "font_sans": ["Helvetica", "Arial", "DejaVu Sans"],
+    "font_serif": ["Times New Roman", "STIXGeneral", "DejaVu Serif"],
+    "svg_font_stack": "'Times New Roman', Times, 'DejaVu Serif', serif",
+    "panel_label_pt": 8.5,
+    "panel_label_weight": "bold",
+    "panel_label_style": "paren_lower",
+    "title_pt": 8.0,
+    "axis_label_pt": 8.0,
+    "tick_label_pt": 7.0,
+    "legend_pt": 7.0,
+    "annotation_pt": 7.0,
+    "min_font_pt": 6.0,
+    "max_font_pt": 14.0
+  },
+  "strokes_pt": {
+    "hairline": 0.25,
+    "thin": 0.5,
+    "axis": 0.65,
+    "regular": 0.9,
+    "data_line": 1.2,
+    "thick": 1.5,
+    "min_stroke_pt": 0.25
+  },
+  "axes": {
+    "top_spine": false,
+    "right_spine": false,
+    "tick_direction": "in",
+    "tick_length_pt": 3.0,
+    "tick_width_pt": 0.6,
+    "tick_pad_pt": 2.5,
+    "label_pad_pt": 3.5,
+    "grid": true,
+    "grid_alpha": 0.35,
+    "grid_linewidth_pt": 0.4
+  },
+  "markers": {
+    "size_pt": 3.6,
+    "edge_width_pt": 0.5,
+    "error_cap_pt": 2.4,
+    "error_line_pt": 0.7,
+    "ci_alpha": 0.18
+  },
+  "layout_mm": {
+    "margin_top": 2.5,
+    "margin_right": 2.5,
+    "margin_bottom": 2.5,
+    "margin_left": 2.5,
+    "col_gap": 4.5,
+    "row_gap": 5.0,
+    "panel_label_dx_mm": -0.8,
+    "panel_label_dy_mm": 3.0
+  },
+  "colors": {
+    "default_palette": "okabe_ito",
+    "ink": "#111111",
+    "muted": "#555555",
+    "axis": "#1A1A1A",
+    "grid": "#D4D8DF",
+    "background": "#FFFFFF",
+    "roi_stroke": "#E69F00",
+    "scalebar_light": "#FFFFFF",
+    "scalebar_dark": "#111111"
+  },
+  "export": {
+    "preview_dpi": 300,
+    "print_dpi": 600,
+    "cvd_min_distance": 15.0
+  }
+}

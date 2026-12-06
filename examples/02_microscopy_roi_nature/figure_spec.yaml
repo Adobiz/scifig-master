@@ -1,0 +1,62 @@
+# Template 2: Nature Double-Column Microscopy Overview + Auto-Zoom ROI + Quantitative Bar Panel
+title: "Fluorescence Microscopy with Physical Scalebar, ROI Zoom & Quantification"
+journal: "nature"
+palette: "nature_npg"
+output_name: "fig2_microscopy_roi_nature"
+prep_script: "scripts/generate_synthetic_microscopy.py"
+
+canvas:
+  width: "double"          # 183.0 mm Nature double column
+
+layout:
+  rows: 1
+  cols: 3
+  col_ratios: [1.0, 1.0, 1.18]
+  row_heights_mm: [62.0]
+  col_gap_mm: 5.5
+  row_gap_mm: 4.5
+  align_axes: false        # Mixed image + data row keeps image borders flush
+
+panels:
+  - id: A
+    type: image
+    row: 0
+    col: 0
+    source: "images/cells_merge.png"
+    title: "Treated 24 h (Merge)"
+    pixel_size_um: 0.20    # 1024 px = 204.8 µm FOV
+    scalebar_um: 25
+    channel_labels:
+      - {text: "DAPI", color: "#56B4E9"}
+      - {text: "F-actin", color: "#4ADE80"}
+      - {text: "TOM20", color: "#F472B6"}
+    roi:
+      x: 0.42
+      y: 0.30
+      w: 0.30
+      h: 0.30
+      label: "b"
+      stroke: "#F5D033"
+      dashed: true
+
+  - id: B
+    type: image
+    row: 0
+    col: 1
+    crop_from_panel_roi: A  # Automatically crops exact ROI & inherits pixel_size_um!
+    title: "ROI Magnification"
+    scalebar_um: 5
+    border_color: "#D4A017"
+
+  - id: C
+    type: data
+    row: 0
+    col: 2
+    script: "scripts/panel_C.py"
+
+annotations:
+  - type: zoom_connector
+    from_panel: A
+    to_panel: B
+    stroke: "#D4A017"
+    dashed: true

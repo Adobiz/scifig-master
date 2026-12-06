@@ -1,0 +1,67 @@
+{
+  "qualitative": {
+    "okabe_ito": {
+      "description": "Colorblind-safe qualitative palette (Okabe & Ito, 2008) - recommended default for maximum accessibility.",
+      "colors": [
+        "#0072B2",
+        "#D55E00",
+        "#009E73",
+        "#E69F00",
+        "#CC79A7",
+        "#56B4E9",
+        "#4D4D4D",
+        "#F0E442"
+      ]
+    },
+    "nature_npg": {
+      "description": "Nature Publishing Group inspired refined muted scientific palette (CVD-verified ordering).",
+      "colors": [
+        "#3C5488",
+        "#E64B35",
+        "#00A087",
+        "#F39B7F",
+        "#4DBBD5",
+        "#8491B4",
+        "#91D1C2",
+        "#7E6148"
+      ]
+    },
+    "ieee_classic": {
+      "description": "High-contrast engineering palette optimized for both color screens and grayscale print.",
+      "colors": [
+        "#1F4E79",
+        "#C0392B",
+        "#1E8449",
+        "#D68910",
+        "#6C3483",
+        "#2E86C1",
+        "#5D6D7E",
+        "#A04000"
+      ]
+    },
+    "tol_muted": {
+      "description": "Paul Tol's muted CVD-safe palette for up to 8 categories.",
+      "colors": [
+        "#332288",
+        "#CC6677",
+        "#117733",
+        "#DDCC77",
+        "#88CCEE",
+        "#882255",
+        "#44AA99",
+        "#999933"
+      ]
+    }
+  },
+  "sequential": {
+    "viridis": "viridis",
+    "cividis": "cividis",
+    "magma": "magma",
+    "blues": "YlGnBu"
+  },
+  "diverging": {
+    "rdbu": "RdBu_r",
+    "coolwarm": "coolwarm",
+    "puor": "PuOr"
+  }
+}

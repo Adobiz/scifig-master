@@ -1,0 +1,39 @@
+# Paper-Level Visual Style Lock (Example Manuscript)
+# Pass this file to `load_theme(paper_style="examples/04_theme_pack_showcase/paper_style.example.yaml")`
+# so every figure in your manuscript shares identical entity colors, marker shapes, and theme chrome.
+
+paper_id: "EXAMPLE_PAPER_2026"
+theme: "academic_pastel_clean"
+journal: "ieee"
+palette: "okabe_ito"
+
+entities:
+  Ours:
+    color: "#007C91"
+    shape: "star"
+    label: "Ours"
+  Full:
+    color: "#C85A17"
+    shape: "circle"
+    label: "Full baseline"
+  Text:
+    color: "#2664A3"
+    tint: "#EBF3FB"
+    cost: 1.0
+  Audio:
+    color: "#1C8070"
+    tint: "#E7F6F3"
+    cost: 1.0
+  Vision:
+    color: "#B8641A"
+    tint: "#FDF3E8"
+    cost: 1.5
+  Oracle:
+    color: "#475569"
+    shape: "hex_hollow"
+    label: "Oracle (diagnostic)"
+
+overrides:
+  semantic:
+    hero: "#007C91"
+    secondary: "#C85A17"

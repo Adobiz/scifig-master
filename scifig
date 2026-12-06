@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPTS_DIR="${ROOT_DIR}/skills/scifig-master/scripts"
+export MPLCONFIGDIR="${MPLCONFIGDIR:-${ROOT_DIR}/.cache/matplotlib}"
+mkdir -p "${MPLCONFIGDIR}"
+
+if [[ -x "${ROOT_DIR}/.venv/bin/python" ]]; then
+  PY="${ROOT_DIR}/.venv/bin/python"
+else
+  PY="${SCIFIG_PYTHON:-python3}"
+fi
+
+CMD="${1:-help}"
+shift || true
+
+case "${CMD}" in
+  init)
+    exec "${PY}" "${SCRIPTS_DIR}/project_init.py" "$@"
+    ;;
+  build)
+    exec "${PY}" "${SCRIPTS_DIR}/build_figure.py" "$@"
+    ;;
+  compose)
+    exec "${PY}" "${SCRIPTS_DIR}/compose_svg.py" "$@"
+    ;;
+  lint)
+    exec "${PY}" "${SCRIPTS_DIR}/fig_linter.py" "$@"
+    ;;
+  export)
+    exec "${PY}" "${SCRIPTS_DIR}/export_fig.py" "$@"
+    ;;
+  extract)
+    exec "${PY}" "${SCRIPTS_DIR}/style_extract.py" "$@"
+    ;;
+  register-preset)
+    exec "${PY}" "${SCRIPTS_DIR}/register_preset.py" "$@"
+    ;;
+  theme)
+    exec "${PY}" "${SCRIPTS_DIR}/theme_manager.py" "$@"
+    ;;
+  benchmark)
+    exec "${PY}" "${SCRIPTS_DIR}/benchmark_blind.py" "$@"
+    ;;
+  *)
+    cat <<'USAGE'
+SciFig-Master CLI
+Usage:
+  ./scifig init <name> [--journal nature|ieee] [--width single|one_half|double] [--palette okabe_ito] [--theme academic_pastel_clean]
+  ./scifig build <project_dir|figure_spec.yaml> [--debug-guides] [--formats pdf,png300,png600,tiff600]
+  ./scifig compose <figure_spec.yaml> [--debug-guides]
+  ./scifig lint <figure.svg> [--journal nature|ieee]
+  ./scifig export <figure.svg> [--formats pdf,png300,png600,tiff600]
+  ./scifig extract <fig_or_dir...> -o <out_dir> [--name custom_journal] [--base-journal nature] [--colors 6]
+  ./scifig register-preset [candidate_style.json] [--name custom_journal] [--force] [--list]
+  ./scifig theme <list|show|create|register|init-paper> [args...]
+  ./scifig benchmark <scifig_project_dir> -o <out_dir> [--journal nature] [--seed 2026]
+USAGE
+    ;;
+esac
