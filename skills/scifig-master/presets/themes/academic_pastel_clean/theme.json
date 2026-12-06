@@ -2,6 +2,7 @@
   "name": "academic_pastel_clean",
   "display_name": "Academic Pastel Clean (ACL / IEEE TPAMI / Nature ML)",
   "version": "1.0.0",
+  "default_tone": "editorial",
   "base_journal": "ieee",
   "base_palette": "okabe_ito",
   "tags": ["ieee", "acl", "pastel", "architecture", "diagnostics", "cvd-safe"],

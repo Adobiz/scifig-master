@@ -20,7 +20,9 @@ from scifig_core.benchmark_blind import run_blind_benchmark
 from scifig_core.fig_linter import lint_svg
 from scifig_core.style_extract import extract_style_corpus
 from scifig_core.theme import (
+    TONE_PROFILES,
     create_theme_from_preset,
+    desaturate_hex,
     entity_color,
     list_themes,
     load_theme,
@@ -159,10 +161,10 @@ def test_theme_pack_loading_and_paper_style_lock() -> None:
 
     paper_lock = REPO_ROOT / "examples" / "04_theme_pack_showcase" / "paper_style.example.yaml"
     th = load_theme("academic_pastel_clean", paper_style=paper_lock)
-    assert th["paper_id"] == "EXAMPLE_PAPER_2026"
-    assert entity_color(th, "Ours") == "#007C91"
-    assert entity_color(th, "Text") == "#2664A3"
-    assert entity_color(th, "Vision") == "#B8641A"
+    assert th["paper_id"] == "SYNTHETIC_DEMO_2026"
+    assert entity_color(th, "MethodA") == "#007C91"
+    assert entity_color(th, "Channel1") == "#2664A3"
+    assert entity_color(th, "Channel3") == "#B8641A"
     assert "Style DNA" in th["style_dna"]
 
 
@@ -177,3 +179,20 @@ def test_theme_pack_showcase_dual_themes_pass_linter(tmp_path: Path) -> None:
     assert r2["lint"]["status"] == "PASS" and r2["lint"]["error_count"] == 0
     assert Path(r1["exports"]["pdf"]).stat().st_size > 2000
     assert Path(r2["exports"]["pdf"]).stat().st_size > 2000
+
+
+def test_dynamic_tone_dials_and_desaturation() -> None:
+    assert set(TONE_PROFILES.keys()) == {"editorial", "balanced", "showcase"}
+    t_default = load_theme("academic_pastel_clean")
+    assert t_default["tone"]["name"] == "editorial"
+    t_ed = load_theme("academic_pastel_clean", tone="editorial")
+    t_bal = load_theme("academic_pastel_clean", tone="balanced")
+    t_show = load_theme("academic_pastel_clean", tone="showcase")
+    assert not t_ed["tone"]["show_card_frame"]
+    assert not t_ed["tone"]["show_pill_box"]
+    assert t_bal["tone"]["show_top_hairline"]
+    assert t_show["tone"]["show_card_frame"] and t_show["tone"]["show_pill_box"]
+    assert t_ed["tone"]["baseline_desaturate"] > t_bal["tone"]["baseline_desaturate"] > t_show["tone"]["baseline_desaturate"]
+    muted = desaturate_hex("#C85A17", 0.5)
+    assert muted.startswith("#") and len(muted) == 7 and muted != "#C85A17"
+

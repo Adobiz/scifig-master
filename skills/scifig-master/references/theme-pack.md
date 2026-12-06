@@ -8,7 +8,22 @@ Every Theme Pack under `presets/themes/<name>/` (built-in) or `presets/local_the
 2. **`style_dna.md`** — Human + AI visual grammar card (layout patterns, whitespace rules, annotation discipline, technical guards).
 3. **Optional `paper_style.yaml`** — Manuscript-level entity lock binding specific methods/modalities (e.g. `Ours`, `Full`, `Text`, `Audio`, `Vision`) to fixed hex colors and marker shapes across Figs. 1–N.
 
-## 2. Reusing an Existing Aesthetic (Zero Drift Across Figures)
+## 2. Dynamic Tone Control (`editorial` ↔ `balanced` ↔ `showcase`)
+Avoid rigid "AI dashboard" artificiality by tuning three continuous `0.0–1.0` dials (or selecting a 1-word tone preset):
+
+| Tone Preset | `chrome_level` | `vividness` | `whitespace` | Best For |
+|---|---|---|---|---|
+| **`editorial`** | `0.00` | `0.30` | `0.78` | *Nature / Science* print figures: frameless white paper, 85% neutral graphite + 1 hero accent, direct curve labeling |
+| **`balanced`** | `0.25` | `0.55` | `0.55` | *NeurIPS / ACL / IEEE TPAMI*: crisp top hairline (no card boxes), clear hero vs. receded baselines, restrained semantic tint |
+| **`showcase`** | `0.75` | `0.80` | `0.40` | System architectures, Graphical Abstracts & slide decks: structured pastel cards, summary pills & rich visual narrative |
+
+```python
+theme = load_theme("academic_pastel_clean", paper_style="paper_style.yaml", tone="editorial")
+# Or fine-tune continuously:
+theme = load_theme("academic_pastel_clean", chrome_level=0.15, vividness=0.45, whitespace=0.70)
+```
+
+## 3. Reusing an Existing Aesthetic (Zero Drift Across Figures)
 1. Inspect installed Theme Packs:
    ```bash
    ./scifig theme list

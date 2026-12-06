@@ -23,6 +23,14 @@ Open and visually examine `exports/figure_final_300dpi.png` with your image-read
 4. **Scale Bar & ROI Contrast**: On microscopy panels, are scale bar labels and channel badges clearly readable against the image background? Do zoom connector lines connect cleanly without crossing?
 5. **Whitespace Balance**: Are row heights and column ratios balanced without cramped panels or huge empty voids?
 
+## Step 2B: De-AI / Editorial Taste Audit (Remove "Dashboard / UI" Artificiality)
+
+When the figure is meant for a top journal (`tone=editorial` or `tone=balanced`), also verify:
+1. **No Unnecessary Card-itis**: Data panels should sit cleanly on pure white paper (`chrome_level <= 0.25`) rather than being trapped inside heavy rounded gray dashboard cards with tinted header strips.
+2. **Focal Hierarchy (85 / 10 / 5 Rule)**: Does the primary method / core finding command visual focus while secondary baselines subtly recede (lower saturation, thinner or dashed strokes), instead of all colors shouting equally?
+3. **Direct Labeling Over Boxed Pills**: Prefer direct curve-end or in-plot whitespace annotations over wrapping every legend or metric inside rounded UI buttons/pills.
+4. **Breathing Room & Organic Vividness**: Ensure generous outer/inter-panel margins and let vividness come from real data morphology (mini distributions, subtle directional shading, organic Bézier flows) rather than decorative icons or rigid boilerplate boxes.
+
 ## Step 3: Repair Loop
 
 If any defect is found:

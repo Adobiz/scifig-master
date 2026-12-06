@@ -24,6 +24,84 @@ from .tokens import PRESETS_DIR, _deep_merge, evaluate_palette_cvd, load_tokens
 THEMES_DIR = PRESETS_DIR / "themes"
 LOCAL_THEMES_DIR = PRESETS_DIR / "local_themes"
 
+# Dynamic "Academic Restraint <-> Visual Expressiveness" Tone Presets (3 orthogonal 0..1 dials)
+TONE_PROFILES: dict[str, dict[str, float]] = {
+    "editorial": {
+        "chrome_level": 0.00,  # Pure white paper, zero outer card/header/pill boxes
+        "vividness": 0.30,     # 85% paper+graphite, single focused hero accent, receded baselines
+        "whitespace": 0.78,    # Generous breathing room, direct labeling, minimal clutter
+    },
+    "balanced": {
+        "chrome_level": 0.25,  # Frameless paper + crisp top hairline rule, no heavy card/button boxes
+        "vividness": 0.55,     # Clear hero contrast + refined muted baselines + subtle semantic tint
+        "whitespace": 0.55,    # Balanced top-venue density (NeurIPS / ACL / IEEE TPAMI)
+    },
+    "showcase": {
+        "chrome_level": 0.75,  # Structured rounded cards, header strips & summary pills
+        "vividness": 0.80,     # Rich gradient storytelling (architecture / Graphical Abstract / slides)
+        "whitespace": 0.40,    # Information-rich multi-stage narrative layout
+    },
+}
+
+
+def _clamp01(v: float) -> float:
+    return max(0.0, min(1.0, float(v)))
+
+
+def desaturate_hex(hex_color: str, amount: float = 0.45) -> str:
+    """Blend a hex color smoothly toward its perceptual luminance gray (`amount` in 0..1)."""
+    a = _clamp01(amount)
+    h = hex_color.strip().lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    if len(h) != 6:
+        return hex_color
+    r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    # Keep slightly cool graphite cast so desaturated baselines feel editorial, not muddy
+    nr = int(round(r * (1.0 - a) + (lum * 0.96) * a))
+    ng = int(round(g * (1.0 - a) + (lum * 0.99) * a))
+    nb = int(round(b * (1.0 - a) + min(255.0, lum * 1.05) * a))
+    return f"#{max(0, min(255, nr)):02X}{max(0, min(255, ng)):02X}{max(0, min(255, nb)):02X}"
+
+
+def resolve_tone(
+    tone: str | None = None,
+    *,
+    chrome_level: float | None = None,
+    vividness: float | None = None,
+    whitespace: float | None = None,
+    default_tone: str = "balanced",
+) -> dict[str, Any]:
+    """Resolve 3 continuous style dials (`chrome_level`, `vividness`, `whitespace`) and derived flags."""
+    preset_name = (tone or default_tone).strip().lower()
+    if preset_name not in TONE_PROFILES:
+        avail = ", ".join(sorted(TONE_PROFILES.keys()))
+        raise ValueError(f"Unknown tone '{preset_name}'. Available: {avail}")
+
+    base = dict(TONE_PROFILES[preset_name])
+    cl = _clamp01(base["chrome_level"] if chrome_level is None else chrome_level)
+    vv = _clamp01(base["vividness"] if vividness is None else vividness)
+    ws = _clamp01(base["whitespace"] if whitespace is None else whitespace)
+
+    return {
+        "name": preset_name if (chrome_level is None and vividness is None and whitespace is None) else f"{preset_name}_custom",
+        "chrome_level": round(cl, 3),
+        "vividness": round(vv, 3),
+        "whitespace": round(ws, 3),
+        # Derived concrete rendering flags consumed by chrome.py & figure scripts
+        "show_card_frame": cl > 0.50,
+        "show_header_bar": cl > 0.50,
+        "show_top_hairline": 0.15 < cl <= 0.50,
+        "show_pill_box": cl > 0.50,
+        "show_footer_box": cl > 0.50,
+        "baseline_desaturate": round(max(0.0, 0.70 - vv * 0.85), 3),
+        "budget_tint_alpha": round(0.0 if vv < 0.35 else min(0.42, (vv - 0.25) * 0.65), 3),
+        "grid_opacity": round(max(0.30, 0.90 - ws * 0.55), 3),
+        "pad_scale": round(0.85 + ws * 0.45, 3),
+    }
+
+
 REQUIRED_THEME_SECTIONS = (
     "surfaces",
     "ink",
@@ -119,9 +197,13 @@ def load_theme(
     name: str = "academic_pastel_clean",
     *,
     paper_style: str | Path | None = None,
+    tone: str | None = None,
+    chrome_level: float | None = None,
+    vividness: float | None = None,
+    whitespace: float | None = None,
     overrides: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Load a Theme Pack (`theme.json` + `style_dna.md`), optionally merged with `paper_style.yaml`."""
+    """Load a Theme Pack (`theme.json` + `style_dna.md`), merged with optional `paper_style.yaml` & tone dials."""
     paper_cfg: dict[str, Any] = {}
     if paper_style is not None:
         paper_cfg = load_paper_style(paper_style)
@@ -159,6 +241,17 @@ def load_theme(
 
     if overrides:
         theme = _deep_merge(theme, overrides)
+
+    # Resolve dynamic 3-dial tone (CLI/call arg > paper_style.yaml > theme default -> editorial)
+    default_tone = theme.get("default_tone") or "editorial"
+    eff_tone = tone or paper_cfg.get("tone") or default_tone
+    theme["tone"] = resolve_tone(
+        eff_tone,
+        chrome_level=chrome_level if chrome_level is not None else paper_cfg.get("chrome_level"),
+        vividness=vividness if vividness is not None else paper_cfg.get("vividness"),
+        whitespace=whitespace if whitespace is not None else paper_cfg.get("whitespace"),
+        default_tone=default_tone,
+    )
 
     # Attach quick CVD audit on leading 5 series colors
     theme["cvd_audit"] = evaluate_palette_cvd(theme["series"], min_distance=14.0, max_colors_checked=5)

@@ -57,11 +57,13 @@ def cmd_list(_args: argparse.Namespace) -> int:
 
 
 def cmd_show(args: argparse.Namespace) -> int:
-    th = load_theme(args.name, paper_style=args.paper_style)
+    th = load_theme(args.name, paper_style=args.paper_style, tone=args.tone)
     cvd = th["cvd_audit"]
+    tn = th["tone"]
     print(f"Theme       : {th['name']} — {th['display_name']}")
     print(f"Directory   : {th['theme_dir']}")
     print(f"Base Journal: {th['base_journal']} | Base Palette: {th['base_palette']}")
+    print(f"Active Tone : {tn['name']} (chrome={tn['chrome_level']}, vividness={tn['vividness']}, whitespace={tn['whitespace']})")
     print(f"Series      : {', '.join(th['series'])}")
     print(f"CVD Audit   : {'PASS' if cvd['passed'] else 'WARN'} (min deltaE = {cvd['min_delta_e']})")
     if th.get("entities"):
@@ -130,6 +132,7 @@ def main() -> int:
     p_show = sub.add_parser("show", help="Inspect a Theme Pack and its Style DNA")
     p_show.add_argument("name", help="Theme name (e.g. academic_pastel_clean)")
     p_show.add_argument("--paper-style", default=None, help="Optional paper_style.yaml to preview merged lock")
+    p_show.add_argument("--tone", default=None, choices=("editorial", "balanced", "showcase"), help="Preview tone dial preset")
     p_show.set_defaults(func=cmd_show)
 
     p_create = sub.add_parser("create", help="Create a local Theme Pack from an extracted candidate_style.json")

@@ -92,9 +92,9 @@ def build_showcase(
     sy_box = top_a + 10.0
     sh_box = 78.0
     stage_defs = [
-        ("stage_a", "1. Encode", r"$\mathbf{z}_m = f_m(\mathbf{x}^m)$", "Modality gate"),
-        ("stage_b", "2. Route", r"$S^{*} = \arg\min_T \mathcal{J}(T)$", "Cost-aware"),
-        ("stage_c", "3. Calibrate", r"$\kappa \geq \widehat{\tau}$", "Risk control"),
+        ("stage_a", "1. Preprocess", r"$\tilde{x} = (x - \mu)/\sigma$", "Normalize"),
+        ("stage_b", "2. Estimate", r"$\hat{\theta} = \arg\min_\theta \mathcal{L}(\theta)$", "Fit model"),
+        ("stage_c", "3. Validate", r"$\mathrm{CI}_{95\%} = \hat{\mu} \pm 1.96\,s$", "Audit error"),
     ]
     for idx, (st_key, st_title, tex, sub) in enumerate(stage_defs):
         bx = 4.0 + 8.0 + idx * (sw_box + 6.0)
@@ -112,19 +112,19 @@ def build_showcase(
     # Entity color lock strip inside Panel (a)
     strip_y = sy_box + sh_box + 12.0
     add_rect(ga, 12.0, strip_y, pw - 16.0, 42.0, fill="#FFFFFF", stroke=surf["panel_border"], sw=0.65, rx=3.2)
-    add_text(ga, 18.0, strip_y + 10.5, "Locked semantic & modality colors (reused across every figure):", size=6.0, weight="bold", fill=ink["muted"], anchor="start", family=font)
+    add_text(ga, 18.0, strip_y + 10.5, "Locked semantic & series colors (reused across every figure):", size=6.0, weight="bold", fill=ink["muted"], anchor="start", family=font)
     ents = [
-        ("Hero / Ours", entity_color(theme, "Ours", sem["hero"])),
-        ("Full / Base", entity_color(theme, "Full", sem["secondary"])),
-        ("Text", entity_color(theme, "Text")),
-        ("Audio", entity_color(theme, "Audio")),
-        ("Vision", entity_color(theme, "Vision")),
+        ("Method A", entity_color(theme, "MethodA", sem["hero"])),
+        ("Method B", entity_color(theme, "MethodB", sem["secondary"])),
+        ("Ch. 1", entity_color(theme, "Channel1", theme["modalities"]["text"]["main"])),
+        ("Ch. 2", entity_color(theme, "Channel2", theme["modalities"]["audio"]["main"])),
+        ("Ch. 3", entity_color(theme, "Channel3", theme["modalities"]["vision"]["main"])),
     ]
     ex = 18.0
     for lbl, col in ents:
         add_rect(ga, ex, strip_y + 23.0, 7.0, 7.0, fill=col, stroke="none", rx=1.6)
         add_text(ga, ex + 9.5, strip_y + 26.5, lbl, size=6.0, weight="bold", fill=ink["primary"], anchor="start", family=font)
-        ex += 46.5 if "Hero" in lbl or "Full" in lbl else 39.0
+        ex += 48.0 if "Method" in lbl else 38.0
 
     # ------------------------------------------------------------------
     # Panel (b): Theme-Driven Half-Violin Raincloud Demo (Synthetic Illustrative)

@@ -380,35 +380,47 @@ def draw_panel_card(
     pill_tone: str = "neutral",
     card_id: str | None = None,
 ) -> tuple[etree._Element, float]:
-    """Draw a theme-consistent rounded panel card with header bar and optional right pill.
+    """Draw a tone-adaptive panel container (pure-white editorial -> hairline balanced -> card showcase).
 
     Returns `(group_element, content_top_y)`.
     """
     surf = theme["surfaces"]
+    ink = theme["ink"]
     sem = theme["semantic"]
     ch = theme["chrome"]
+    tone = theme.get("tone", {})
     font = ch["font_sans"]
     rx = float(ch["panel_rx_pt"])
     sw = float(ch["panel_stroke_pt"])
     hdr_h = float(ch["header_h_pt"])
 
+    show_card = bool(tone.get("show_card_frame", True))
+    show_hdr = bool(tone.get("show_header_bar", ch.get("show_header_bar", True)))
+    show_hairline = bool(tone.get("show_top_hairline", False))
+    show_pill_box = bool(tone.get("show_pill_box", True))
+
     g = svg_el("g", {"id": card_id} if card_id else {})
-    add_rect(g, x, y, w, h, fill=surf["panel_bg"], stroke=surf["panel_border"], sw=sw, rx=rx)
 
-    if ch.get("show_header_bar", True):
-        add_rect(g, x + 0.5, y + 0.5, w - 1.0, hdr_h, fill=surf["header_bg"], stroke="none", rx=max(0.0, rx - 0.5))
-        if rx > 1.0:
-            add_rect(g, x + 0.5, y + hdr_h - 4.0, w - 1.0, 4.5, fill=surf["header_bg"], stroke="none")
-        add_line(g, x, y + hdr_h, x + w, y + hdr_h, stroke=surf["panel_border"], sw=max(0.5, sw * 0.78))
+    if show_card:
+        add_rect(g, x, y, w, h, fill=surf["panel_bg"], stroke=surf["panel_border"], sw=sw, rx=rx)
+        if show_hdr:
+            add_rect(g, x + 0.5, y + 0.5, w - 1.0, hdr_h, fill=surf["header_bg"], stroke="none", rx=max(0.0, rx - 0.5))
+            if rx > 1.0:
+                add_rect(g, x + 0.5, y + hdr_h - 4.0, w - 1.0, 4.5, fill=surf["header_bg"], stroke="none")
+            add_line(g, x, y + hdr_h, x + w, y + hdr_h, stroke=surf["panel_border"], sw=max(0.5, sw * 0.78))
+    elif show_hairline:
+        # Balanced mode: zero heavy card box, just a crisp architectural top hairline
+        add_line(g, x + 2.0, y + hdr_h - 1.5, x + w - 2.0, y + hdr_h - 1.5, stroke=surf["panel_border"], sw=0.6)
 
+    title_x = x + (8.0 if show_card else 2.0)
     add_text(
         g,
-        x + 8.0,
-        y + hdr_h / 2.0,
+        title_x,
+        y + hdr_h / 2.0 - (1.0 if not show_card else 0.0),
         title,
         size=float(ch["font_sizes_pt"]["panel_title"]),
         weight="bold",
-        fill=surf["header_ink"],
+        fill=surf["header_ink"] if show_card else ink["primary"],
         anchor="start",
         family=font,
     )
@@ -417,7 +429,7 @@ def draw_panel_card(
         p_h = float(ch["pill_h_pt"])
         p_rx = float(ch["pill_rx_pt"])
         p_w = pill_width if pill_width is not None else max(60.0, len(pill_text) * 3.45 + 14.0)
-        p_x = x + w - p_w - 6.0
+        p_x = x + w - p_w - (6.0 if show_card else 2.0)
         p_y = y + (hdr_h - p_h) / 2.0
 
         if pill_tone == "positive":
@@ -429,17 +441,31 @@ def draw_panel_card(
         else:
             p_bg, p_bdr, p_ink = "#FFFFFF", surf["panel_border"], surf["header_ink"]
 
-        add_rect(g, p_x, p_y, p_w, p_h, fill=p_bg, stroke=p_bdr, sw=0.6, rx=p_rx)
-        add_text(
-            g,
-            p_x + p_w / 2.0,
-            p_y + p_h / 2.0 + 0.1,
-            pill_text,
-            size=float(ch["font_sizes_pt"]["pill"]),
-            weight="bold",
-            fill=p_ink,
-            family=font,
-        )
+        if show_pill_box:
+            add_rect(g, p_x, p_y, p_w, p_h, fill=p_bg, stroke=p_bdr, sw=0.6, rx=p_rx)
+            add_text(
+                g,
+                p_x + p_w / 2.0,
+                p_y + p_h / 2.0 + 0.1,
+                pill_text,
+                size=float(ch["font_sizes_pt"]["pill"]),
+                weight="bold",
+                fill=p_ink,
+                family=font,
+            )
+        else:
+            # Editorial / balanced mode: crisp unboxed right-aligned readout directly on paper
+            add_text(
+                g,
+                x + w - 2.0,
+                y + hdr_h / 2.0 - 1.0,
+                pill_text,
+                size=float(ch["font_sizes_pt"]["pill"]),
+                weight="normal" if pill_tone == "neutral" else "bold",
+                fill=ink["muted"] if pill_tone == "neutral" else p_ink,
+                anchor="end",
+                family=font,
+            )
 
     parent.append(g)
     return g, y + hdr_h
@@ -495,19 +521,24 @@ def draw_footer_bar(
     note: str = "",
     bar_id: str = "layer-footer",
 ) -> etree._Element:
-    """Draw a unified rounded bottom legend/footnote bar (`swatches` = list of `(hex, label, step_pt)`)."""
+    """Draw a tone-adaptive bottom legend/footnote row (unboxed hairline in editorial/balanced; rounded bar in showcase)."""
     surf = theme["surfaces"]
     ink = theme["ink"]
     ch = theme["chrome"]
+    tone = theme.get("tone", {})
     font = ch["font_sans"]
     fs = float(ch["font_sizes_pt"]["footer"])
+    show_box = bool(tone.get("show_footer_box", True))
 
     g = svg_el("g", {"id": bar_id})
-    add_rect(g, x, y, w, h, fill=surf["footer_bg"], stroke=surf["footer_border"], sw=0.65, rx=3.2)
-    mid_y = y + h / 2.0
+    if show_box:
+        add_rect(g, x, y, w, h, fill=surf["footer_bg"], stroke=surf["footer_border"], sw=0.65, rx=3.2)
+    else:
+        add_line(g, x, y + 0.5, x + w, y + 0.5, stroke=surf["footer_border"], sw=0.55)
+    mid_y = y + h / 2.0 + (0.6 if not show_box else 0.0)
 
     if swatches:
-        cx = x + 7.5
+        cx = x + (7.5 if show_box else 2.0)
         for col, lbl, step in swatches:
             add_rect(g, cx, mid_y - 3.0, 6.0, 6.0, fill=col, stroke="none", rx=1.3)
             add_text(g, cx + 8.5, mid_y, lbl, size=fs, weight="bold", fill=ink["primary"], anchor="start", family=font)

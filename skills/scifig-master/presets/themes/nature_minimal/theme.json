@@ -2,6 +2,7 @@
   "name": "nature_minimal",
   "display_name": "Nature Minimal Editorial (Clean White & Okabe-Ito)",
   "version": "1.0.0",
+  "default_tone": "editorial",
   "base_journal": "nature",
   "base_palette": "okabe_ito",
   "tags": ["nature", "minimal", "editorial", "sans-serif", "cvd-safe"],
